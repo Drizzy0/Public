@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cef-dark: #065c37;
+  --cef-mid: #0a7a4b;
+  --cef-light: #e8f7f0;
+  --cef-gold: #f5a623;
+  --cef-bg: #f5f7f6;
+  --cef-border: #d8e8e2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sora), "Sora", "Inter", sans-serif;
+  }
+  body {
+    background: #ffffff;
+    color: #1a1a2e;
+  }
+}
+
+@layer utilities {
+  .font-sora {
+    font-family: var(--font-sora), "Sora", sans-serif;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 92, 55, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 92, 55, 0.45);
+}
