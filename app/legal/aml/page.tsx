@@ -1,70 +1,11 @@
+"use client";
+
 import Link from "next/link";
-
-const kycTiers = [
-  {
-    tier: "Tier 1",
-    steps: ["Phone number OTP verification", "Basic identity info"],
-  },
-  {
-    tier: "Tier 2",
-    steps: [
-      "Government-issued ID (CNI / Passport / Driver's License)",
-      "Selfie biometric match via Smile Identity",
-      "Proof of address",
-    ],
-  },
-  {
-    tier: "Tier 3",
-    steps: [
-      "Income verification",
-      "Enhanced due diligence (EDD)",
-      "Source of funds declaration",
-    ],
-  },
-];
-
-const monitoringFlags = [
-  "Large round-number transactions (XAF 100K / 500K / 1M)",
-  "Rapid successive transfers to multiple recipients",
-  "Transactions from new devices following account changes",
-  "Transfers to or from high-risk or sanctioned entities",
-  "Unusual patterns inconsistent with user transaction history",
-];
-
-const sections = [
-  {
-    num: "01",
-    title: "Our Commitment",
-    body: "CefPay is committed to preventing money laundering, terrorism financing, and all forms of financial crime. We operate a robust Anti-Money Laundering (AML) and Counter-Terrorism Financing (CTF) programme that complies fully with CEMAC regulations, ANIF requirements, BEAC directives, and COBAC supervisory standards.",
-  },
-  {
-    num: "04",
-    title: "Reporting Obligations",
-    body: "CefPay is legally obligated to report suspicious transactions to ANIF (Agence Nationale d'Investigation Financière). We file Suspicious Transaction Reports (STRs) within the timeframes prescribed by regulation. We cooperate fully with COBAC, ANIF, and law enforcement in all AML investigations. Users are not notified when an STR is filed, as required by law.",
-  },
-  {
-    num: "05",
-    title: "Sanctions Screening",
-    body: "All users and transactions are screened against applicable sanctions lists including UN Security Council sanctions, EU consolidated list, and nationally designated persons. Accounts found to be associated with sanctioned individuals or entities will be frozen immediately and reported to the relevant authorities.",
-  },
-  {
-    num: "06",
-    title: "Record Keeping",
-    body: "CefPay retains all customer identification records, transaction records, and compliance documentation for a minimum of 7 years from the date of account closure or transaction, in compliance with COBAC record-keeping requirements.",
-  },
-  {
-    num: "07",
-    title: "Staff Training",
-    body: "All CefPay staff with access to financial data receive regular AML/CTF training upon hiring and annually thereafter. Our Compliance Officer holds full responsibility for our AML programme and reports directly to the Board.",
-  },
-  {
-    num: "08",
-    title: "Contact",
-    body: "AML and compliance enquiries: compliance@cefpay.cm — Head of Compliance, CefPay Technologies SA, Bastos, Yaoundé, Cameroon.",
-  },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function AmlPage() {
+  const { t } = useTranslation();
+
   return (
     <div>
       {/* ── Hero ── */}
@@ -82,15 +23,12 @@ export default function AmlPage() {
             href="/legal"
             className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/50 hover:text-white/80 transition-colors mb-5"
           >
-            ← Legal & Compliance
+            {t("legal.back")}
           </Link>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
-            AML Policy
+            {t("legal.aml.title")}
           </h1>
-          <p className="text-sm text-white/55">
-            Last updated: March 1, 2026 · COBAC & ANIF compliant · Governing
-            law: Republic of Cameroon
-          </p>
+          <p className="text-sm text-white/55">{t("legal.aml.lastUpdated")}</p>
         </div>
       </section>
 
@@ -105,10 +43,10 @@ export default function AmlPage() {
             </div>
             <div className="flex-1">
               <h3 className="text-base font-extrabold text-gray-900 mb-3">
-                {sections[0].title}
+                {t("legal.aml.s1.title")}
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed">
-                {sections[0].body}
+                {t("legal.aml.s1.body")}
               </p>
             </div>
           </section>
@@ -122,23 +60,46 @@ export default function AmlPage() {
             </div>
             <div className="flex-1">
               <h3 className="text-base font-extrabold text-gray-900 mb-4">
-                Know Your Customer (KYC)
+                {t("legal.aml.s2.title")}
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                All CefPay users must complete identity verification before
-                accessing financial services. Our KYC process is tiered:
+                {t("legal.aml.s2.intro")}
               </p>
               <div className="space-y-3">
-                {kycTiers.map((t) => (
+                {[
+                  {
+                    tier: t("legal.aml.s2.tier1"),
+                    steps: [
+                      t("legal.aml.s2.tier1.s1"),
+                      t("legal.aml.s2.tier1.s2"),
+                    ],
+                  },
+                  {
+                    tier: t("legal.aml.s2.tier2"),
+                    steps: [
+                      t("legal.aml.s2.tier2.s1"),
+                      t("legal.aml.s2.tier2.s2"),
+                      t("legal.aml.s2.tier2.s3"),
+                    ],
+                  },
+                  {
+                    tier: t("legal.aml.s2.tier3"),
+                    steps: [
+                      t("legal.aml.s2.tier3.s1"),
+                      t("legal.aml.s2.tier3.s2"),
+                      t("legal.aml.s2.tier3.s3"),
+                    ],
+                  },
+                ].map((kycTier) => (
                   <div
-                    key={t.tier}
+                    key={kycTier.tier}
                     className="bg-[#F5F7F6] border border-[#D8E8E2] rounded-xl p-4"
                   >
                     <p className="text-[11px] font-extrabold uppercase tracking-[1.5px] text-[#0A7A4B] mb-2">
-                      {t.tier}
+                      {kycTier.tier}
                     </p>
                     <ul className="space-y-1">
-                      {t.steps.map((s) => (
+                      {kycTier.steps.map((s) => (
                         <li
                           key={s}
                           className="flex items-start gap-2 text-[13px] text-gray-600"
@@ -165,14 +126,19 @@ export default function AmlPage() {
             </div>
             <div className="flex-1">
               <h3 className="text-base font-extrabold text-gray-900 mb-3">
-                Transaction Monitoring
+                {t("legal.aml.s3.title")}
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                CefPay operates a real-time transaction monitoring system. The
-                following patterns are automatically flagged for review:
+                {t("legal.aml.s3.intro")}
               </p>
               <div className="space-y-2">
-                {monitoringFlags.map((flag) => (
+                {[
+                  t("legal.aml.s3.f1"),
+                  t("legal.aml.s3.f2"),
+                  t("legal.aml.s3.f3"),
+                  t("legal.aml.s3.f4"),
+                  t("legal.aml.s3.f5"),
+                ].map((flag) => (
                   <div
                     key={flag}
                     className="flex items-start gap-3 text-[13px] text-gray-600"
@@ -187,8 +153,34 @@ export default function AmlPage() {
             </div>
           </section>
 
-          {/* Remaining sections */}
-          {sections.slice(1).map((sec) => (
+          {/* 04–08 */}
+          {[
+            {
+              num: "04",
+              title: t("legal.aml.s4.title"),
+              body: t("legal.aml.s4.body"),
+            },
+            {
+              num: "05",
+              title: t("legal.aml.s5.title"),
+              body: t("legal.aml.s5.body"),
+            },
+            {
+              num: "06",
+              title: t("legal.aml.s6.title"),
+              body: t("legal.aml.s6.body"),
+            },
+            {
+              num: "07",
+              title: t("legal.aml.s7.title"),
+              body: t("legal.aml.s7.body"),
+            },
+            {
+              num: "08",
+              title: t("legal.aml.s8.title"),
+              body: t("legal.aml.s8.body"),
+            },
+          ].map((sec) => (
             <section key={sec.num} className="flex gap-6 items-start">
               <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-[10px] font-extrabold text-[#0A7A4B]">
@@ -213,13 +205,13 @@ export default function AmlPage() {
             href="/legal/cookies"
             className="text-[12px] font-extrabold text-gray-500 hover:text-[#0A7A4B] transition-colors"
           >
-            ← Cookie Policy
+            ← {t("legal.cookies.title")}
           </Link>
           <Link
             href="/legal"
             className="text-[12px] font-extrabold text-[#0A7A4B] hover:underline"
           >
-            Back to Legal →
+            {t("legal.backToLegal")}
           </Link>
         </div>
       </article>

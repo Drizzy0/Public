@@ -1,29 +1,36 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-
-const links = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "/features" },
-  { label: "About", href: "/about" },
-  { label: "Security", href: "/security" },
-  { label: "Help", href: "/help" },
-  { label: "Contact", href: "/contact" },
-  { label: "Legal", href: "/legal" },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { t, locale, setLocale } = useTranslation();
+
+  const links = [
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.features"), href: "/features" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.security"), href: "/security" },
+    { label: t("nav.help"), href: "/help" },
+    { label: t("nav.contact"), href: "/contact" },
+    { label: t("nav.legal"), href: "/legal" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  function toggleLanguage() {
+    setLocale(locale === "en" ? "fr" : "en");
+  }
 
   return (
     <nav
@@ -34,7 +41,6 @@ export default function Navbar() {
           : "bg-[#065C37]",
       ].join(" ")}
     >
-      {/* Top accent line */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#065C37] via-[#F5A623] to-[#065C37]" />
 
       <div className="max-w-7xl mx-auto px-6 h-[58px] flex items-center justify-between gap-6">
@@ -43,15 +49,21 @@ export default function Navbar() {
           href="/"
           className="flex items-center gap-2.5 flex-shrink-0 group"
         >
-          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-            <span className="text-[#065C37] font-extrabold text-sm">C</span>
-          </div>
+          <Image
+            src="/logo.png"
+            alt="CefPay Logo"
+            width={34}
+            height={34}
+            className="object-contain group-hover:scale-105 transition-transform"
+          />
+
           <div className="leading-tight">
-            <p className="text-[15px] font-extrabold text-white tracking-tight">
-              Cef<span className="text-[#F5A623]">Pay</span>
+            <p className="text-[15px] font-extrabold tracking-tight">
+              <span className="text-[#022f1d]">Cef</span>
+              <span className="text-[#F5A623]">Pay</span>
             </p>
             <p className="text-[7px] font-bold text-white/30 uppercase tracking-[2px] -mt-0.5">
-              Beyond Banking
+              {t("footer.tagline")}
             </p>
           </div>
         </Link>
@@ -85,15 +97,41 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+          {/* Language switcher */}
+          <button
+            onClick={toggleLanguage}
+            className="text-[11px] font-extrabold text-white/60 bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg hover:bg-white/20 hover:text-white transition-all flex items-center gap-1.5"
+          >
+            {locale === "en" ? (
+              <>
+                <img
+                  src="https://flagcdn.com/w20/fr.png"
+                  alt="FR"
+                  className="w-4 h-3 rounded-sm object-cover"
+                />
+                FR
+              </>
+            ) : (
+              <>
+                <img
+                  src="https://flagcdn.com/w20/gb.png"
+                  alt="EN"
+                  className="w-4 h-3 rounded-sm object-cover"
+                />
+                EN
+              </>
+            )}
+          </button>
+
           <Link
-            href="/contact"
+            href="#"
             className="relative bg-[#F5A623] text-black text-[12px] font-extrabold px-5 py-2 rounded-xl
                        hover:bg-[#ffb733] transition-all duration-150
                        shadow-[0_2px_12px_rgba(245,166,35,0.35)]
                        hover:shadow-[0_4px_20px_rgba(245,166,35,0.5)]
                        hover:scale-[1.03]"
           >
-            Download App ↓
+            {t("nav.download")}
           </Link>
         </div>
 
@@ -142,12 +180,38 @@ export default function Navbar() {
             );
           })}
           <div className="pt-3 flex flex-col gap-2">
+            {/* Mobile language switcher */}
+            <button
+              onClick={toggleLanguage}
+              className="w-full text-sm font-extrabold text-white/60 bg-white/10 border border-white/15 px-5 py-3 rounded-xl hover:bg-white/20 hover:text-white transition-all flex items-center justify-center gap-2"
+            >
+              {locale === "en" ? (
+                <>
+                  <img
+                    src="https://flagcdn.com/w20/fr.png"
+                    alt="FR"
+                    className="w-5 h-3.5 rounded-sm object-cover"
+                  />
+                  Français
+                </>
+              ) : (
+                <>
+                  <img
+                    src="https://flagcdn.com/w20/gb.png"
+                    alt="EN"
+                    className="w-5 h-3.5 rounded-sm object-cover"
+                  />
+                  English
+                </>
+              )}
+            </button>
+
             <Link
-              href="/contact"
+              href="#"
               onClick={() => setOpen(false)}
               className="block bg-[#F5A623] text-black text-sm font-extrabold px-5 py-3.5 rounded-xl text-center shadow-lg"
             >
-              Download App ↓
+              {t("nav.download")}
             </Link>
           </div>
         </div>

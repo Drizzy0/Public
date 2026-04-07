@@ -1,52 +1,11 @@
+"use client";
+
 import Link from "next/link";
-
-const cookieTypes = [
-  {
-    icon: "⚙️",
-    name: "Essential Cookies",
-    canDisable: false,
-    desc: "Required for the website to function. These include session cookies for login state and security tokens. Cannot be disabled.",
-  },
-  {
-    icon: "📊",
-    name: "Analytics Cookies",
-    canDisable: true,
-    desc: "Help us understand website traffic and usage patterns. We use privacy-respecting analytics that do not track individual users across sites.",
-  },
-  {
-    icon: "🎨",
-    name: "Preference Cookies",
-    canDisable: true,
-    desc: "Remember your language choice (English/Français) and display preferences so you don't have to reset them each visit.",
-  },
-];
-
-const noList = [
-  "Advertising or tracking cookies",
-  "Third-party marketing cookies",
-  "Cross-site tracking of any kind",
-  "Selling data to advertisers",
-];
-
-const sections = [
-  {
-    num: "01",
-    title: "What Are Cookies",
-    body: "Cookies are small text files stored on your device when you visit our website (cefpay.cm). They help us remember your preferences, understand how you use our site, and improve your experience. Note: the CefPay mobile app does not use browser cookies.",
-  },
-  {
-    num: "04",
-    title: "Managing Cookies",
-    body: "You can control cookies through your browser settings. Disabling essential cookies may prevent certain features from working correctly. To opt out of analytics, use your browser's 'Do Not Track' setting or contact us at support@cefpay.cm.",
-  },
-  {
-    num: "05",
-    title: "Third-Party Cookies",
-    body: "The only third-party cookies present are from our analytics provider, which processes anonymised data in compliance with ANTIC regulations. We do not allow advertising networks or social media trackers on our website.",
-  },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function CookiesPage() {
+  const { t } = useTranslation();
+
   return (
     <div>
       {/* ── Hero ── */}
@@ -64,19 +23,17 @@ export default function CookiesPage() {
             href="/legal"
             className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/50 hover:text-white/80 transition-colors mb-5"
           >
-            ← Legal & Compliance
+            {t("legal.back")}
           </Link>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
-            Cookie Policy
+            {t("legal.cookies.title")}
           </h1>
-          <p className="text-sm text-white/55">
-            Last updated: March 1, 2026 · Governing law: Republic of Cameroon
-          </p>
+          <p className="text-sm text-white/55">{t("legal.lastUpdated")}</p>
         </div>
       </section>
 
       <article className="max-w-3xl mx-auto px-6 py-16">
-        {/* Section 01 */}
+        {/* 01 — What Are Cookies */}
         <section className="flex gap-6 items-start mb-10">
           <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
             <span className="text-[10px] font-extrabold text-[#0A7A4B]">
@@ -85,15 +42,15 @@ export default function CookiesPage() {
           </div>
           <div className="flex-1">
             <h3 className="text-base font-extrabold text-gray-900 mb-3">
-              {sections[0].title}
+              {t("legal.cookies.s1.title")}
             </h3>
             <p className="text-sm text-gray-500 leading-relaxed">
-              {sections[0].body}
+              {t("legal.cookies.s1.body")}
             </p>
           </div>
         </section>
 
-        {/* Section 02 — Cookie types */}
+        {/* 02 — Cookies We Use */}
         <section className="flex gap-6 items-start mb-10">
           <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
             <span className="text-[10px] font-extrabold text-[#0A7A4B]">
@@ -102,10 +59,32 @@ export default function CookiesPage() {
           </div>
           <div className="flex-1">
             <h3 className="text-base font-extrabold text-gray-900 mb-4">
-              Cookies We Use
+              {t("legal.cookies.s2.title")}
             </h3>
             <div className="space-y-3">
-              {cookieTypes.map((c) => (
+              {[
+                {
+                  icon: "⚙️",
+                  name: t("legal.cookies.s2.essential.name"),
+                  desc: t("legal.cookies.s2.essential.desc"),
+                  tag: t("legal.cookies.s2.essential.tag"),
+                  optional: false,
+                },
+                {
+                  icon: "📊",
+                  name: t("legal.cookies.s2.analytics.name"),
+                  desc: t("legal.cookies.s2.analytics.desc"),
+                  tag: t("legal.cookies.s2.analytics.tag"),
+                  optional: true,
+                },
+                {
+                  icon: "🎨",
+                  name: t("legal.cookies.s2.preference.name"),
+                  desc: t("legal.cookies.s2.preference.desc"),
+                  tag: t("legal.cookies.s2.preference.tag"),
+                  optional: true,
+                },
+              ].map((c) => (
                 <div
                   key={c.name}
                   className="bg-[#F5F7F6] border border-[#D8E8E2] rounded-xl p-4"
@@ -119,12 +98,12 @@ export default function CookiesPage() {
                     </div>
                     <span
                       className={`text-[9px] font-extrabold uppercase tracking-[1.5px] px-2.5 py-1 rounded-full ${
-                        c.canDisable
+                        c.optional
                           ? "bg-[#FFF3D1] text-[#d97706]"
                           : "bg-[#E8F7F0] text-[#0A7A4B]"
                       }`}
                     >
-                      {c.canDisable ? "Optional" : "Required"}
+                      {c.tag}
                     </span>
                   </div>
                   <p className="text-[13px] text-gray-500 leading-relaxed">
@@ -136,7 +115,7 @@ export default function CookiesPage() {
           </div>
         </section>
 
-        {/* Section 03 — We do NOT use */}
+        {/* 03 — We Do Not Use */}
         <section className="flex gap-6 items-start mb-10">
           <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
             <span className="text-[10px] font-extrabold text-[#0A7A4B]">
@@ -145,10 +124,15 @@ export default function CookiesPage() {
           </div>
           <div className="flex-1">
             <h3 className="text-base font-extrabold text-gray-900 mb-4">
-              We Do Not Use
+              {t("legal.cookies.s3.title")}
             </h3>
             <div className="space-y-2">
-              {noList.map((item) => (
+              {[
+                t("legal.cookies.s3.i1"),
+                t("legal.cookies.s3.i2"),
+                t("legal.cookies.s3.i3"),
+                t("legal.cookies.s3.i4"),
+              ].map((item) => (
                 <div
                   key={item}
                   className="flex items-center gap-3 text-[13px] text-gray-600"
@@ -163,24 +147,39 @@ export default function CookiesPage() {
           </div>
         </section>
 
-        {/* Sections 04 & 05 */}
-        {sections.slice(1).map((sec) => (
-          <section key={sec.num} className="flex gap-6 items-start mb-10">
-            <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
-              <span className="text-[10px] font-extrabold text-[#0A7A4B]">
-                {sec.num}
-              </span>
-            </div>
-            <div className="flex-1">
-              <h3 className="text-base font-extrabold text-gray-900 mb-3">
-                {sec.title}
-              </h3>
-              <p className="text-sm text-gray-500 leading-relaxed">
-                {sec.body}
-              </p>
-            </div>
-          </section>
-        ))}
+        {/* 04 — Managing Cookies */}
+        <section className="flex gap-6 items-start mb-10">
+          <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span className="text-[10px] font-extrabold text-[#0A7A4B]">
+              04
+            </span>
+          </div>
+          <div className="flex-1">
+            <h3 className="text-base font-extrabold text-gray-900 mb-3">
+              {t("legal.cookies.s4.title")}
+            </h3>
+            <p className="text-sm text-gray-500 leading-relaxed">
+              {t("legal.cookies.s4.body")}
+            </p>
+          </div>
+        </section>
+
+        {/* 05 — Third-Party Cookies */}
+        <section className="flex gap-6 items-start mb-10">
+          <div className="w-10 h-10 bg-[#E8F7F0] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span className="text-[10px] font-extrabold text-[#0A7A4B]">
+              05
+            </span>
+          </div>
+          <div className="flex-1">
+            <h3 className="text-base font-extrabold text-gray-900 mb-3">
+              {t("legal.cookies.s5.title")}
+            </h3>
+            <p className="text-sm text-gray-500 leading-relaxed">
+              {t("legal.cookies.s5.body")}
+            </p>
+          </div>
+        </section>
 
         {/* Bottom nav */}
         <div className="mt-6 pt-8 border-t border-[#D8E8E2] flex flex-col sm:flex-row gap-3 justify-between items-center">
@@ -188,13 +187,13 @@ export default function CookiesPage() {
             href="/legal/terms"
             className="text-[12px] font-extrabold text-gray-500 hover:text-[#0A7A4B] transition-colors"
           >
-            ← Terms of Service
+            ← {t("legal.terms.title")}
           </Link>
           <Link
             href="/legal/aml"
             className="text-[12px] font-extrabold text-[#0A7A4B] hover:underline"
           >
-            AML Policy →
+            {t("legal.aml.title")} →
           </Link>
         </div>
       </article>

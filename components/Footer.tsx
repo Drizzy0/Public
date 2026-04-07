@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-[#032d1c] text-white relative overflow-hidden">
-      {/* Decorative top gradient bar */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#032d1c] via-[#F5A623] to-[#032d1c]" />
 
-      {/* Subtle background pattern */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -17,26 +21,33 @@ export default function Footer() {
       />
 
       <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-8">
-        {/* Main grid */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-10 mb-14">
-          {/* Brand — 2 cols */}
+          {/* Brand */}
           <div className="md:col-span-2 space-y-5">
-            {/* Logo */}
             <div>
-              <p className="text-2xl font-extrabold">
-                Cef<span className="text-[#F5A623]">Pay</span>
-              </p>
+              <div className="flex items-center gap-2">
+                <Image
+                  src="/logo.png"
+                  alt="CefPay Logo"
+                  width={40}
+                  height={40}
+                  className="object-contain"
+                />
+
+                <p className="text-2xl font-extrabold tracking-tight">
+                  <span className="text-[#000000]">Cef</span>
+                  <span className="text-[#F5A623]">Pay</span>
+                </p>
+              </div>
               <p className="text-[9px] font-bold text-white/25 uppercase tracking-[3px] mt-0.5">
-                Beyond Banking
+                {t("footer.tagline")}
               </p>
             </div>
 
             <p className="text-[13px] text-white/45 leading-relaxed max-w-[260px]">
-              The fastest, safest way to send money, pay bills, and manage your
-              finances — built for every Cameroonian.
+              {t("footer.desc")}
             </p>
 
-            {/* Trust badges */}
             <div className="flex flex-wrap gap-2">
               {["🏛️ COBAC Licensed", "🔒 AES-256", "🇨🇲 CEMAC"].map((b) => (
                 <span
@@ -48,7 +59,6 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* Store badges */}
             <div className="flex flex-col gap-3 pt-1">
               <a href="#" className="hover:opacity-75 transition-opacity w-fit">
                 <img
@@ -70,14 +80,14 @@ export default function Footer() {
           {/* Product */}
           <div className="md:col-span-1">
             <h4 className="text-[9px] font-extrabold uppercase tracking-[2.5px] text-white/25 mb-5">
-              Product
+              {t("footer.product")}
             </h4>
             <div className="space-y-3.5">
               {[
-                { label: "Features", href: "/features" },
-                { label: "Security", href: "/security" },
-                { label: "About Us", href: "/about" },
-                { label: "Contact", href: "/contact" },
+                { label: t("nav.features"), href: "/features" },
+                { label: t("nav.security"), href: "/security" },
+                { label: t("nav.about"), href: "/about" },
+                { label: t("nav.contact"), href: "/contact" },
               ].map((l) => (
                 <Link
                   key={l.href}
@@ -93,14 +103,17 @@ export default function Footer() {
           {/* Support */}
           <div className="md:col-span-1">
             <h4 className="text-[9px] font-extrabold uppercase tracking-[2.5px] text-white/25 mb-5">
-              Support
+              {t("footer.support")}
             </h4>
             <div className="space-y-3.5">
               {[
-                { label: "Help Centre", href: "/help" },
-                { label: "Contact Us", href: "/contact" },
-                { label: "Privacy Policy", href: "/legal/privacy" },
-                { label: "Legal", href: "/legal" },
+                { label: t("nav.help"), href: "/help" },
+                { label: t("nav.contact"), href: "/contact" },
+                {
+                  label: t("contact.form.privacyLink"),
+                  href: "/legal/privacy",
+                },
+                { label: t("nav.legal"), href: "/legal" },
               ].map((l) => (
                 <Link
                   key={l.href}
@@ -116,14 +129,14 @@ export default function Footer() {
           {/* Legal */}
           <div className="md:col-span-1">
             <h4 className="text-[9px] font-extrabold uppercase tracking-[2.5px] text-white/25 mb-5">
-              Legal
+              {t("footer.legal")}
             </h4>
             <div className="space-y-3.5">
               {[
-                { label: "Terms of Service", href: "/legal/terms" },
-                { label: "Cookie Policy", href: "/legal/cookies" },
-                { label: "AML Policy", href: "/legal/aml" },
-                { label: "Privacy", href: "/legal/privacy" },
+                { label: t("footer.terms"), href: "/legal/terms" },
+                { label: t("footer.cookies"), href: "/legal/cookies" },
+                { label: t("footer.aml"), href: "/legal/aml" },
+                { label: t("footer.privacy"), href: "/legal/privacy" },
               ].map((l) => (
                 <Link
                   key={l.href}
@@ -136,15 +149,15 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact info */}
+          {/* Contact */}
           <div className="md:col-span-1">
             <h4 className="text-[9px] font-extrabold uppercase tracking-[2.5px] text-white/25 mb-5">
-              Contact
+              {t("footer.contact")}
             </h4>
             <div className="space-y-3.5">
               {[
                 { icon: "📧", text: "support@cefpay.cm" },
-                { icon: "📞", text: "+237 600 000 000" },
+                { icon: "📞", text: "+237 222 000 001" },
                 { icon: "📍", text: "Bastos, Yaoundé" },
                 { icon: "🕐", text: "Mon–Sat 8am–8pm" },
               ].map((item) => (
@@ -160,29 +173,28 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/8 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-[11px] text-white/25 text-center md:text-left">
-            © 2026 CefPay Technologies SA · Licensed by COBAC · Regulated by
-            BEAC & ANIF · Made in 🇨🇲 Cameroon
+            {t("footer.copyright")}
           </p>
           <div className="flex items-center gap-4">
             <Link
               href="/legal/privacy"
               className="text-[11px] text-white/25 hover:text-white/60 transition-colors"
             >
-              Privacy
+              {t("footer.privacy")}
             </Link>
             <span className="text-white/15">·</span>
             <Link
               href="/legal/terms"
               className="text-[11px] text-white/25 hover:text-white/60 transition-colors"
             >
-              Terms
+              {t("footer.terms")}
             </Link>
             <span className="text-white/15">·</span>
             <Link
               href="/legal/cookies"
               className="text-[11px] text-white/25 hover:text-white/60 transition-colors"
             >
-              Cookies
+              {t("footer.cookies")}
             </Link>
           </div>
         </div>

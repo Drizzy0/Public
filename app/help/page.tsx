@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 const categories = [
   {
     icon: "💸",
-    title: "Sending Money",
+    titleKey: "help.cat.sendMoney",
     faqs: [
       {
         q: "How do I send money to another CefPay user?",
@@ -28,7 +29,7 @@ const categories = [
   },
   {
     icon: "📲",
-    title: "Receiving Money",
+    titleKey: "help.cat.receiveMoney",
     faqs: [
       {
         q: "How do I receive money on CefPay?",
@@ -46,7 +47,7 @@ const categories = [
   },
   {
     icon: "💳",
-    title: "Cards",
+    titleKey: "help.cat.cards",
     faqs: [
       {
         q: "How do I get a CefPay card?",
@@ -64,7 +65,7 @@ const categories = [
   },
   {
     icon: "🎓",
-    title: "Loans",
+    titleKey: "help.cat.loans",
     faqs: [
       {
         q: "Am I eligible for a loan?",
@@ -82,7 +83,7 @@ const categories = [
   },
   {
     icon: "🔒",
-    title: "Account Security",
+    titleKey: "help.cat.security",
     faqs: [
       {
         q: "How do I reset my PIN?",
@@ -105,6 +106,7 @@ const categories = [
 ];
 
 export default function HelpPage() {
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [openCat, setOpenCat] = useState<number | null>(0);
   const [openQ, setOpenQ] = useState<string | null>(null);
@@ -139,25 +141,24 @@ export default function HelpPage() {
 
         <div className="relative max-w-2xl mx-auto">
           <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-white/40 mb-5">
-            Help Centre
+            {t("help.label")}
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-5">
-            How can we help?
+            {t("help.hero.title")}
           </h1>
           <p className="text-[15px] text-white/65 max-w-md mx-auto leading-relaxed mb-8">
-            Search our help centre or browse by category below.
+            {t("help.hero.subtitle")}
           </p>
 
-          {/* Search bar */}
           <div className="max-w-xl mx-auto flex gap-2">
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search — e.g. how to send money, reset PIN, KYC…"
+              placeholder={t("help.search.placeholder")}
               className="flex-1 bg-white/10 border border-white/20 rounded-xl px-5 py-3.5 text-sm text-white placeholder-white/40 outline-none focus:border-white/50 focus:bg-white/15 transition-all"
             />
             <button className="bg-[#F5A623] text-black text-sm font-extrabold px-6 py-3.5 rounded-xl hover:bg-[#ffb733] transition-colors shadow-[0_4px_16px_rgba(245,166,35,0.35)]">
-              Search
+              {t("help.search.button")}
             </button>
           </div>
         </div>
@@ -175,16 +176,16 @@ export default function HelpPage() {
             <div className="text-center py-16 bg-white border border-[#D8E8E2] rounded-2xl">
               <p className="text-4xl mb-4">🔍</p>
               <p className="text-base font-extrabold text-gray-900 mb-2">
-                No results found
+                {t("help.noResults.title")}
               </p>
               <p className="text-sm text-gray-500 mb-6">
-                Try different keywords or contact our support team.
+                {t("help.noResults.text")}
               </p>
               <Link
                 href="/contact"
                 className="inline-block bg-[#0A7A4B] text-white text-[12px] font-extrabold px-6 py-3 rounded-xl hover:bg-[#065C37] transition-colors"
               >
-                Contact Support →
+                {t("help.noResults.button")}
               </Link>
             </div>
           ) : (
@@ -226,10 +227,10 @@ export default function HelpPage() {
         <section className="max-w-3xl mx-auto px-6 py-16">
           <div className="text-center mb-10">
             <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-3">
-              Browse by Category
+              {t("help.browse.label")}
             </p>
             <h2 className="text-2xl font-extrabold text-gray-900">
-              Find your answer fast
+              {t("help.browse.title")}
             </h2>
           </div>
 
@@ -239,7 +240,6 @@ export default function HelpPage() {
                 key={catIndex}
                 className="bg-white border border-[#D8E8E2] rounded-2xl overflow-hidden hover:border-[#0A7A4B] transition-colors"
               >
-                {/* Category header */}
                 <button
                   onClick={() =>
                     setOpenCat(openCat === catIndex ? null : catIndex)
@@ -252,7 +252,7 @@ export default function HelpPage() {
                     </div>
                     <div className="text-left">
                       <p className="text-sm font-extrabold text-gray-900">
-                        {cat.title}
+                        {t(cat.titleKey)}
                       </p>
                       <p className="text-[11px] text-gray-400 font-medium">
                         {cat.faqs.length} questions
@@ -266,7 +266,6 @@ export default function HelpPage() {
                   </span>
                 </button>
 
-                {/* FAQ items */}
                 {openCat === catIndex && (
                   <div className="border-t border-[#D8E8E2]">
                     {cat.faqs.map((faq, fIndex) => {
@@ -319,24 +318,23 @@ export default function HelpPage() {
         />
         <div className="relative max-w-xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4">
-            Still need help?
+            {t("help.still.title")}
           </h2>
           <p className="text-sm text-white/60 mb-10 max-w-md mx-auto leading-relaxed">
-            Our support team is available Monday–Saturday, 8am–8pm. We typically
-            respond within 5 minutes.
+            {t("help.still.subtitle")}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/contact"
               className="bg-[#F5A623] text-black font-extrabold text-sm px-8 py-4 rounded-xl hover:bg-[#ffb733] transition-colors shadow-[0_4px_16px_rgba(245,166,35,0.35)]"
             >
-              Contact Support →
+              {t("help.still.contact")}
             </Link>
             <Link
               href="/contact"
               className="bg-white/10 text-white font-extrabold text-sm px-8 py-4 rounded-xl hover:bg-white/20 transition-colors border border-white/15"
             >
-              💬 Live Chat
+              {t("help.still.chat")}
             </Link>
           </div>
         </div>

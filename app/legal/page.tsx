@@ -1,49 +1,54 @@
+"use client";
+
 import Link from "next/link";
-
-const policies = [
-  {
-    icon: "🔒",
-    title: "Privacy Policy",
-    desc: "How we collect, use, and protect your personal data.",
-    href: "/legal/privacy",
-    updated: "March 1, 2026",
-    tag: "Data & Privacy",
-  },
-  {
-    icon: "📜",
-    title: "Terms of Service",
-    desc: "Rules and conditions for using the CefPay platform.",
-    href: "/legal/terms",
-    updated: "March 1, 2026",
-    tag: "Usage Rules",
-  },
-  {
-    icon: "🍪",
-    title: "Cookie Policy",
-    desc: "How we use cookies and similar technologies on our website.",
-    href: "/legal/cookies",
-    updated: "March 1, 2026",
-    tag: "Website",
-  },
-  {
-    icon: "🛡️",
-    title: "AML Policy",
-    desc: "Anti-money laundering and counter-terrorism financing compliance.",
-    href: "/legal/aml",
-    updated: "March 1, 2026",
-    tag: "Compliance",
-  },
-];
-
-const regulators = [
-  { badge: "COBAC", desc: "Primary Regulator" },
-  { badge: "BEAC", desc: "Central Bank" },
-  { badge: "MINFI", desc: "Finance Ministry" },
-  { badge: "ANIF", desc: "AML & CTF" },
-  { badge: "ANTIC", desc: "Data Protection" },
-];
+import { useTranslation } from "@/lib/i18n";
 
 export default function LegalPage() {
+  const { t } = useTranslation();
+
+  const policies = [
+    {
+      icon: "🔒",
+      title: t("footer.privacy"),
+      desc: "How we collect, use, and protect your personal data.",
+      href: "/legal/privacy",
+      updated: "March 1, 2026",
+      tag: "Data & Privacy",
+    },
+    {
+      icon: "📜",
+      title: t("footer.terms"),
+      desc: "Rules and conditions for using the CefPay platform.",
+      href: "/legal/terms",
+      updated: "March 1, 2026",
+      tag: "Usage Rules",
+    },
+    {
+      icon: "🍪",
+      title: t("footer.cookies"),
+      desc: "How we use cookies and similar technologies on our website.",
+      href: "/legal/cookies",
+      updated: "March 1, 2026",
+      tag: "Website",
+    },
+    {
+      icon: "🛡️",
+      title: t("footer.aml"),
+      desc: "Anti-money laundering and counter-terrorism financing compliance.",
+      href: "/legal/aml",
+      updated: "March 1, 2026",
+      tag: "Compliance",
+    },
+  ];
+
+  const regulators = [
+    { badge: "COBAC", desc: "Primary Regulator" },
+    { badge: "BEAC", desc: "Central Bank" },
+    { badge: "MINFI", desc: "Finance Ministry" },
+    { badge: "ANIF", desc: "AML & CTF" },
+    { badge: "ANTIC", desc: "Data Protection" },
+  ];
+
   return (
     <div>
       {/* ── Hero ── */}
@@ -60,14 +65,13 @@ export default function LegalPage() {
 
         <div className="relative max-w-2xl mx-auto">
           <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-white/40 mb-5">
-            Legal
+            {t("legal.label")}
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-5">
-            Legal & Compliance
+            {t("legal.hero.title")}
           </h1>
           <p className="text-[15px] text-white/65 max-w-md mx-auto leading-relaxed">
-            Our policies are written in plain language so you always know
-            exactly where you stand.
+            {t("legal.hero.subtitle")}
           </p>
         </div>
       </section>
@@ -81,7 +85,6 @@ export default function LegalPage() {
               href={policy.href}
               className="group bg-white border-2 border-[#D8E8E2] rounded-2xl p-7 hover:border-[#0A7A4B] hover:shadow-[0_12px_40px_rgba(10,122,75,0.1)] transition-all duration-200 relative overflow-hidden"
             >
-              {/* Top accent on hover */}
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0A7A4B] to-[#F5A623] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
 
               <div className="flex items-start justify-between mb-5">
@@ -117,10 +120,10 @@ export default function LegalPage() {
       <section className="bg-[#F5F7F6] border-t border-[#D8E8E2]">
         <div className="max-w-4xl mx-auto px-6 py-14 text-center">
           <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-3">
-            Regulatory Oversight
+            {t("legal.regulatory.label")}
           </p>
           <h2 className="text-xl font-extrabold text-gray-900 mb-8">
-            Licensed and regulated across CEMAC
+            {t("legal.regulatory.title")}
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
             {regulators.map((reg) => (

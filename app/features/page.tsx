@@ -1,147 +1,152 @@
-import Link from "next/link";
+"use client";
 
-const features = [
-  {
-    tag: "Send Money",
-    icon: "💸",
-    title: "Transfer money instantly, to anyone.",
-    desc: "Send money to any CefPay user in seconds for free. Need to send to a bank account or mobile money? We support all major banks, MTN MoMo, Orange Money, and Camtel. Low flat fee, instant delivery.",
-    points: [
-      "CefPay to CefPay — free & instant",
-      "Bank transfers — AFL, CCA Bank, UBA, Ecobank & more",
-      "MTN MoMo & Orange Money supported",
-      "Send to any phone number in Cameroon",
-      "Flat fee of XAF 100 per bank transfer",
-    ],
-    card: {
-      icon: "💸",
-      title: "Send Money",
-      rows: [
-        ["Recipient", "Amina Bello"],
-        ["Network", "MTN MoMo · 677 001 234"],
-        ["Amount", "XAF 5,000"],
-        ["Fee", "XAF 50"],
-      ],
-    },
-  },
-  {
-    tag: "Pay Bills",
-    icon: "⚡",
-    title: "Pay every bill without leaving home.",
-    desc: "Eneo, CamWater, Canal+, DStv, StarTimes — pay them all directly from your CefPay wallet. Enter your meter or decoder number, confirm, and you're done. Tokens and confirmations sent instantly.",
-    points: [
-      "Eneo electricity — prepaid & postpaid",
-      "CamWater — water bills",
-      "Canal+, DStv, StarTimes — TV subscriptions",
-      "Tokens sent via SMS instantly",
-      "Payment history for all bills",
-    ],
-    card: {
-      icon: "📄",
-      title: "Pay Bills",
-      rows: [
-        ["Service", "Eneo Electricity"],
-        ["Meter", "4561234567"],
-        ["Amount", "XAF 5,000"],
-        ["Token", "1234-5678-9012"],
-      ],
-    },
-  },
-  {
-    tag: "Airtime & Data",
-    icon: "📡",
-    title: "Top up any network in seconds.",
-    desc: "Buy airtime and data bundles for MTN, Orange, and Camtel. For yourself or anyone else. Quick amount buttons or custom amounts. History of all purchases.",
-    points: [
-      "MTN, Orange, Camtel supported",
-      "Buy for yourself or others",
-      "Quick amounts: 500, 1K, 2K, 5K",
-      "Data plans from 100MB to 10GB",
-      "Purchase history with filters",
-    ],
-    card: {
-      icon: "📶",
-      title: "Buy Airtime",
-      rows: [
-        ["Phone", "677 001 234"],
-        ["Network", "MTN Cameroon"],
-        ["Amount", "XAF 1,000"],
-        ["Fee", "Free"],
-      ],
-    },
-  },
-  {
-    tag: "Micro Loans",
-    icon: "🎓",
-    title: "Borrow money when you need it.",
-    desc: "Eligible users can borrow up to XAF 150,000 with transparent terms. Choose your loan amount and repayment period. Funds disbursed instantly to your CefPay wallet.",
-    points: [
-      "Borrow XAF 10,000 to XAF 150,000",
-      "1, 2, 3, or 6 month terms",
-      "3% monthly interest rate",
-      "No hidden fees",
-      "Instant disbursement to wallet",
-    ],
-    card: {
-      icon: "🎓",
-      title: "Apply for Loan",
-      rows: [
-        ["Amount", "XAF 100,000"],
-        ["Term", "3 Months"],
-        ["Monthly", "XAF 34,333"],
-        ["Rate", "3%/month"],
-      ],
-    },
-  },
-  {
-    tag: "Cards",
-    icon: "💳",
-    title: "Your money, everywhere.",
-    desc: "Get a Verve card for online payments, ATM withdrawals, and POS transactions. Virtual cards are free and issued instantly. Physical cards delivered in 3–5 days.",
-    points: [
-      "Virtual card — free & instant",
-      "Physical card — XAF 2,000, delivered in 3–5 days",
-      "Works at ATMs and POS terminals",
-      "Freeze, unfreeze, block from the app",
-      "Separate card PIN for security",
-    ],
-    card: {
-      icon: "💳",
-      title: "Virtual Card",
-      rows: [
-        ["Card", "5399 •••• •••• 7821"],
-        ["Holder", "J-P NKODO"],
-        ["Expires", "03/29"],
-        ["Type", "Verve"],
-      ],
-    },
-  },
-  {
-    tag: "Security",
-    icon: "🔒",
-    title: "Protected at every level.",
-    desc: "CefPay uses bank-grade security with NightGuard mode, biometric verification, real-time fraud detection, and device management. Your money is safe 24/7.",
-    points: [
-      "NightGuard — block night transactions",
-      "Face ID for large transfers",
-      "First-recipient verification",
-      "Real-time fraud detection",
-      "Device management & activity log",
-    ],
-    card: {
-      icon: "🔒",
-      title: "Security",
-      rows: [
-        ["NightGuard", "Active ✓"],
-        ["Face ID", "Enabled"],
-        ["Devices", "2 linked"],
-        ["Activity", "All clear"],
-      ],
-    },
-  },
-];
+import Link from "next/link";
+import { useTranslation } from "@/lib/i18n";
 
 export default function FeaturesPage() {
+  const { t } = useTranslation();
+
+  const features = [
+    {
+      tag: t("features.sendMoney.tag"),
+      icon: "💸",
+      title: t("features.sendMoney.title"),
+      desc: t("features.sendMoney.desc"),
+      points: [
+        t("features.sendMoney.p1"),
+        t("features.sendMoney.p2"),
+        t("features.sendMoney.p3"),
+        t("features.sendMoney.p4"),
+        t("features.sendMoney.p5"),
+      ],
+      card: {
+        icon: "💸",
+        title: t("features.sendMoney.tag"),
+        rows: [
+          ["Recipient", "Amina Bello"],
+          ["Network", "MTN MoMo · 677 001 234"],
+          ["Amount", "XAF 5,000"],
+          ["Fee", "XAF 50"],
+        ],
+      },
+    },
+    {
+      tag: t("features.payBills.tag"),
+      icon: "⚡",
+      title: t("features.payBills.title"),
+      desc: t("features.payBills.desc"),
+      points: [
+        t("features.payBills.p1"),
+        t("features.payBills.p2"),
+        t("features.payBills.p3"),
+        t("features.payBills.p4"),
+        t("features.payBills.p5"),
+      ],
+      card: {
+        icon: "📄",
+        title: t("features.payBills.tag"),
+        rows: [
+          ["Service", "Eneo Electricity"],
+          ["Meter", "4561234567"],
+          ["Amount", "XAF 5,000"],
+          ["Token", "1234-5678-9012"],
+        ],
+      },
+    },
+    {
+      tag: t("features.airtime.tag"),
+      icon: "📡",
+      title: t("features.airtime.title"),
+      desc: t("features.airtime.desc"),
+      points: [
+        t("features.airtime.p1"),
+        t("features.airtime.p2"),
+        t("features.airtime.p3"),
+        t("features.airtime.p4"),
+        t("features.airtime.p5"),
+      ],
+      card: {
+        icon: "📶",
+        title: t("features.airtime.tag"),
+        rows: [
+          ["Phone", "677 001 234"],
+          ["Network", "MTN Cameroon"],
+          ["Amount", "XAF 1,000"],
+          ["Fee", "Free"],
+        ],
+      },
+    },
+    {
+      tag: t("features.loans.tag"),
+      icon: "🎓",
+      title: t("features.loans.title"),
+      desc: t("features.loans.desc"),
+      points: [
+        t("features.loans.p1"),
+        t("features.loans.p2"),
+        t("features.loans.p3"),
+        t("features.loans.p4"),
+        t("features.loans.p5"),
+      ],
+      card: {
+        icon: "🎓",
+        title: t("features.loans.tag"),
+        rows: [
+          ["Amount", "XAF 100,000"],
+          ["Term", "3 Months"],
+          ["Monthly", "XAF 34,333"],
+          ["Rate", "3%/month"],
+        ],
+      },
+    },
+    {
+      tag: t("features.cards.tag"),
+      icon: "💳",
+      title: t("features.cards.title"),
+      desc: t("features.cards.desc"),
+      points: [
+        t("features.cards.p1"),
+        t("features.cards.p2"),
+        t("features.cards.p3"),
+        t("features.cards.p4"),
+        t("features.cards.p5"),
+      ],
+      card: {
+        icon: "💳",
+        title: t("features.cards.tag"),
+        rows: [
+          ["Card", "5399 •••• •••• 7821"],
+          ["Holder", "J-P NKODO"],
+          ["Expires", "03/29"],
+          ["Type", "Verve"],
+        ],
+      },
+    },
+    {
+      tag: t("features.security.tag"),
+      icon: "🔒",
+      title: t("features.security.title"),
+      desc: t("features.security.desc"),
+      points: [
+        t("features.security.p1"),
+        t("features.security.p2"),
+        t("features.security.p3"),
+        t("features.security.p4"),
+        t("features.security.p5"),
+      ],
+      card: {
+        icon: "🔒",
+        title: t("features.security.tag"),
+        rows: [
+          ["NightGuard", "Active ✓"],
+          ["Face ID", "Enabled"],
+          ["Devices", "2 linked"],
+          ["Activity", "All clear"],
+        ],
+      },
+    },
+  ];
+
   return (
     <div>
       {/* ── Hero ── */}
@@ -149,14 +154,13 @@ export default function FeaturesPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#F5A623]/5 rounded-full blur-[100px] pointer-events-none" />
         <div className="relative max-w-2xl mx-auto">
           <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-white/40 mb-4">
-            What We Offer
+            {t("features.label")}
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-5">
-            Everything in one app.
+            {t("features.hero.title")}
           </h1>
           <p className="text-[15px] text-white/60 leading-relaxed">
-            Six powerful features built specifically for how Cameroonians live
-            and work with money.
+            {t("features.hero.subtitle")}
           </p>
         </div>
       </section>
@@ -204,14 +208,13 @@ export default function FeaturesPage() {
                   href="/contact"
                   className="inline-block mt-2 bg-[#0A7A4B] text-white text-[12px] font-extrabold px-6 py-3 rounded-xl hover:bg-[#065C37] transition-colors"
                 >
-                  Get Started →
+                  {t("features.getStarted")}
                 </Link>
               </div>
 
               {/* Card side */}
               <div className="flex-1 flex justify-center">
                 <div className="w-full max-w-[300px] bg-white rounded-2xl border border-[#D8E8E2] shadow-[0_12px_48px_rgba(6,92,55,0.12)] overflow-hidden">
-                  {/* Card header */}
                   <div className="bg-gradient-to-br from-[#065C37] to-[#0A7A4B] px-6 py-5 text-center">
                     <span className="text-3xl">{f.card.icon}</span>
                     <p className="text-sm font-extrabold text-white mt-2">
@@ -219,7 +222,6 @@ export default function FeaturesPage() {
                     </p>
                   </div>
 
-                  {/* Card rows */}
                   <div className="px-5 py-2">
                     {f.card.rows.map((row) => (
                       <div
@@ -236,7 +238,6 @@ export default function FeaturesPage() {
                     ))}
                   </div>
 
-                  {/* Card button */}
                   <div className="px-5 pb-5">
                     <button className="w-full bg-[#0A7A4B] text-white text-[12px] font-extrabold py-3 rounded-xl hover:bg-[#065C37] transition-colors">
                       {f.card.title} →
@@ -261,11 +262,10 @@ export default function FeaturesPage() {
         />
         <div className="relative max-w-xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
-            Ready to try CefPay?
+            {t("features.cta.title")}
           </h2>
           <p className="text-[13px] text-white/55 mb-10 leading-relaxed">
-            Download the app and start sending money, paying bills, and managing
-            your finances today.
+            {t("features.cta.subtitle")}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
@@ -278,6 +278,7 @@ export default function FeaturesPage() {
                 className="h-12"
               />
             </a>
+
             <a
               href="#"
               className="hover:opacity-80 hover:scale-105 transition-all"

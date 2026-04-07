@@ -1,80 +1,102 @@
+"use client";
+
+import { useTranslation } from "@/lib/i18n";
+
 export default function SecurityPage() {
+  const { t } = useTranslation();
+
   const trustBadges = [
     {
       icon: "🔐",
-      title: "AES-256 Encryption",
-      desc: "Military-grade encryption for all data stored and transmitted. Your information is unreadable to anyone but you.",
+      title: t("security.trust.encryption"),
+      desc: t("security.trust.encryption.desc"),
     },
     {
       icon: "🫆",
-      title: "Biometric Login",
-      desc: "Fingerprint and Face ID supported. No passwords to steal. Your face and fingerprint are your key.",
+      title: t("security.trust.biometric"),
+      desc: t("security.trust.biometric.desc"),
     },
     {
       icon: "🏛️",
-      title: "COBAC Regulated",
-      desc: "Fully licensed and regulated. Your funds are protected under CEMAC banking law.",
+      title: t("security.trust.cobac"),
+      desc: t("security.trust.cobac.desc"),
     },
     {
       icon: "💚",
-      title: "99.9% Uptime",
-      desc: "Real-time monitoring across all services. Your money is always available when you need it.",
+      title: t("security.trust.uptime"),
+      desc: t("security.trust.uptime.desc"),
     },
   ];
 
   const encryptionChecks = [
-    { icon: "🔐", label: "PIN Storage", value: "Argon2id · Never plain text" },
-    { icon: "🌐", label: "Data in Transit", value: "TLS 1.3 · HTTPS Only" },
-    { icon: "💾", label: "Data at Rest", value: "AES-256 Encrypted" },
-    { icon: "📱", label: "App Certificate", value: "Pinned · Anti-tampering" },
+    {
+      icon: "🔐",
+      label: t("security.encryption.pinStorage"),
+      value: t("security.encryption.pinStorage.value"),
+    },
+    {
+      icon: "🌐",
+      label: t("security.encryption.transit"),
+      value: t("security.encryption.transit.value"),
+    },
+    {
+      icon: "💾",
+      label: t("security.encryption.rest"),
+      value: t("security.encryption.rest.value"),
+    },
+    {
+      icon: "📱",
+      label: t("security.encryption.cert"),
+      value: t("security.encryption.cert.value"),
+    },
   ];
 
   const encryptionPoints = [
-    "AES-256 encryption for all stored data",
-    "HTTPS for all data in transit — always",
-    "Certificate pinning in the mobile app",
-    "PIN hashed with Argon2id — never stored in plain text",
-    "No third party ever sees your financial data",
+    t("security.encryption.p1"),
+    t("security.encryption.p2"),
+    t("security.encryption.p3"),
+    t("security.encryption.p4"),
+    t("security.encryption.p5"),
   ];
 
   const biometricPoints = [
-    "Fingerprint login on Android & iOS",
-    "Face ID on supported iPhones",
-    "Biometric data never leaves your device",
-    "Faster than typing a PIN every time",
-    "Fall back to PIN if biometric fails",
+    t("security.biometric.p1"),
+    t("security.biometric.p2"),
+    t("security.biometric.p3"),
+    t("security.biometric.p4"),
+    t("security.biometric.p5"),
   ];
 
   const securityFeatures = [
     {
       icon: "🌙",
-      title: "NightGuard Mode",
-      desc: "Block or require Face ID for all transactions during custom curfew hours. Set your own schedule and daily cap.",
+      title: t("security.features.nightguard"),
+      desc: t("security.features.nightguard.desc"),
     },
     {
       icon: "💰",
-      title: "Large Transfer Protection",
-      desc: "Any transfer above your threshold automatically requires Face ID verification before the PIN screen.",
+      title: t("security.features.largeTransfer"),
+      desc: t("security.features.largeTransfer.desc"),
     },
     {
       icon: "👤",
-      title: "First Recipient Alert",
-      desc: "Sending money to someone new? Face ID required the first time. Repeat transfers skip verification.",
+      title: t("security.features.firstRecipient"),
+      desc: t("security.features.firstRecipient.desc"),
     },
     {
       icon: "📱",
-      title: "Device Management",
-      desc: "See all devices logged into your account. Remove any device instantly if you suspect unauthorized access.",
+      title: t("security.features.deviceMgmt"),
+      desc: t("security.features.deviceMgmt.desc"),
     },
     {
       icon: "🚨",
-      title: "Real-time Fraud Detection",
-      desc: "AI-powered fraud engine monitors every transaction in real time. Unusual patterns are flagged and paused for review.",
+      title: t("security.features.fraudDetection"),
+      desc: t("security.features.fraudDetection.desc"),
     },
     {
       icon: "📋",
-      title: "Activity Log",
-      desc: "View every login, PIN change, device addition, and security event. Complete transparency of your account activity.",
+      title: t("security.features.activityLog"),
+      desc: t("security.features.activityLog.desc"),
     },
   ];
 
@@ -87,11 +109,11 @@ export default function SecurityPage() {
   ];
 
   const compliancePoints = [
-    "COBAC licensed bank partnership model",
-    "ANIF-compliant AML monitoring",
-    "KYC verification via Smile Identity",
-    "Regular BEAC and MINFI reporting",
-    "ANTIC digital data protection compliance",
+    t("security.compliance.p1"),
+    t("security.compliance.p2"),
+    t("security.compliance.p3"),
+    t("security.compliance.p4"),
+    t("security.compliance.p5"),
   ];
 
   return (
@@ -111,17 +133,15 @@ export default function SecurityPage() {
 
         <div className="relative max-w-2xl mx-auto">
           <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-white/40 mb-5">
-            Security
+            {t("security.label")}
           </p>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-5">
-            We protect your money
+            {t("security.hero.title1")}
             <br />
-            <span className="text-[#F5A623]">like it&apos;s our own.</span>
+            <span className="text-[#F5A623]">{t("security.hero.title2")}</span>
           </h1>
           <p className="text-[15px] text-white/65 max-w-lg mx-auto leading-relaxed">
-            Security isn&apos;t a feature at CefPay — it&apos;s the foundation.
-            Every layer of the app is built to keep your money and your data
-            safe.
+            {t("security.hero.subtitle")}
           </p>
         </div>
       </section>
@@ -151,15 +171,13 @@ export default function SecurityPage() {
         <div className="max-w-6xl mx-auto px-6 py-20 flex flex-col md:flex-row gap-14 items-center">
           <div className="flex-1">
             <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-4">
-              Encryption
+              {t("security.encryption.label")}
             </p>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
-              Your data is locked. Always.
+              {t("security.encryption.title")}
             </h2>
             <p className="text-sm text-gray-500 leading-relaxed mb-7">
-              Every piece of data CefPay touches — your PIN, your balance, your
-              transaction history — is encrypted using AES-256, the same
-              standard used by governments and militaries worldwide.
+              {t("security.encryption.subtitle")}
             </p>
             <ul className="space-y-3">
               {encryptionPoints.map((item, i) => (
@@ -181,7 +199,7 @@ export default function SecurityPage() {
           <div className="flex-1 flex justify-center">
             <div className="bg-gradient-to-br from-[#043d25] to-[#065C37] rounded-2xl p-6 w-full max-w-sm shadow-[0_20px_60px_rgba(4,61,37,0.35)]">
               <p className="text-[10px] font-extrabold uppercase tracking-[2px] text-white/30 mb-5">
-                Encryption Status
+                {t("security.encryption.status")}
               </p>
               {encryptionChecks.map((check, index) => (
                 <div
@@ -212,17 +230,15 @@ export default function SecurityPage() {
         <div className="flex flex-col md:flex-row-reverse gap-14 items-center">
           <div className="flex-1">
             <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-4">
-              Biometric Auth
+              {t("security.biometric.label")}
             </p>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
-              Your face. Your finger.
+              {t("security.biometric.title1")}
               <br />
-              Your account.
+              {t("security.biometric.title2")}
             </h2>
             <p className="text-sm text-gray-500 leading-relaxed mb-7">
-              Log in and authorize transactions using your fingerprint or Face
-              ID. Biometrics are processed entirely on your device — CefPay
-              never stores your biometric data on our servers.
+              {t("security.biometric.subtitle")}
             </p>
             <ul className="space-y-3">
               {biometricPoints.map((item, i) => (
@@ -245,14 +261,14 @@ export default function SecurityPage() {
             <div className="bg-gradient-to-br from-[#043d25] to-[#065C37] rounded-2xl p-12 text-center w-full max-w-sm shadow-[0_20px_60px_rgba(4,61,37,0.35)]">
               <p className="text-8xl mb-6">🫆</p>
               <p className="text-lg font-extrabold text-white mb-2">
-                Touch to Authenticate
+                {t("security.biometric.touch")}
               </p>
               <p className="text-xs text-white/45 mb-8">
-                Place your finger on the sensor
+                {t("security.biometric.place")}
               </p>
               <div className="bg-[#0A7A4B]/30 border-2 border-[#0A7A4B] rounded-xl py-3.5 px-5">
                 <p className="text-sm font-extrabold text-white">
-                  ✓ Identity Verified
+                  {t("security.biometric.verified")}
                 </p>
               </div>
             </div>
@@ -265,14 +281,13 @@ export default function SecurityPage() {
         <div className="max-w-6xl mx-auto px-6 py-20">
           <div className="text-center mb-14">
             <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-3">
-              Security Features
+              {t("security.features.label")}
             </p>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">
-              Built-in protection at every step
+              {t("security.features.title")}
             </h2>
             <p className="text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
-              CefPay has multiple layers of security that work quietly in the
-              background to protect your account 24/7.
+              {t("security.features.subtitle")}
             </p>
           </div>
 
@@ -303,17 +318,13 @@ export default function SecurityPage() {
         <div className="flex flex-col md:flex-row gap-14 items-center">
           <div className="flex-1">
             <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-4">
-              Regulatory Compliance
+              {t("security.compliance.label")}
             </p>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-5 leading-tight">
-              Regulated at every level.
+              {t("security.compliance.title")}
             </h2>
             <p className="text-sm text-gray-500 leading-relaxed mb-7">
-              CefPay operates under a licensed bank partnership model and
-              complies fully with COBAC, ANIF, and BEAC requirements. Your KYC
-              information is verified, your transactions are monitored for AML
-              compliance, and your data is handled according to CEMAC data
-              protection standards.
+              {t("security.compliance.subtitle")}
             </p>
             <ul className="space-y-3">
               {compliancePoints.map((item, i) => (
@@ -369,10 +380,10 @@ export default function SecurityPage() {
         />
         <div className="relative max-w-xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4 leading-tight">
-            Your money deserves the best protection
+            {t("security.cta.title")}
           </h2>
           <p className="text-sm text-white/60 mb-10 max-w-md mx-auto leading-relaxed">
-            Download CefPay and experience bank-grade security on your phone.
+            {t("security.cta.subtitle")}
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-6">
             <a
@@ -397,7 +408,7 @@ export default function SecurityPage() {
             </a>
           </div>
           <p className="text-[10px] text-white/25 uppercase tracking-widest">
-            Free to download · Available on Android · iOS coming soon
+            {t("security.cta.footer")}
           </p>
         </div>
       </section>
