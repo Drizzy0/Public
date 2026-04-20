@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import CookieBanner from "@/components/CookieBanner";
+import LiveChat from "@/components/LiveChat";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -47,6 +48,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
           <CookieBanner />
+          <LiveChat />
         </Providers>
       </body>
     </html>

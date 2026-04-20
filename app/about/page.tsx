@@ -32,41 +32,6 @@ export default function AboutPage() {
     },
   ];
 
-  const team = [
-    {
-      initials: "AN",
-      name: "Alice Ngono",
-      title: "CEO & Co-Founder",
-      bio: "10 years in fintech across West and Central Africa. Former product lead at a CEMAC-region bank.",
-      color: "#0A7A4B",
-      tag: "Fintech · Strategy",
-    },
-    {
-      initials: "BF",
-      name: "Bruno Foka",
-      title: "CTO & Co-Founder",
-      bio: "Full-stack engineer with deep expertise in Node.js, React Native, and payment infrastructure.",
-      color: "#d97706",
-      tag: "Engineering · Infrastructure",
-    },
-    {
-      initials: "CM",
-      name: "Claire Mbah",
-      title: "Head of Compliance",
-      bio: "Former COBAC compliance officer. Expert in CEMAC financial regulations and AML frameworks.",
-      color: "#7c3aed",
-      tag: "Compliance · AML",
-    },
-    {
-      initials: "DT",
-      name: "Daniel Tabi",
-      title: "Head of Product",
-      bio: "UX and product design focused on mobile-first experiences for African markets.",
-      color: "#0891b2",
-      tag: "Product · UX",
-    },
-  ];
-
   const regulators = [
     {
       badge: "COBAC",
@@ -234,57 +199,6 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── Team ── */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <p className="text-[10px] font-extrabold uppercase tracking-[3px] text-[#0A7A4B] mb-3">
-            {t("about.team.label")}
-          </p>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">
-            {t("about.team.title")}
-          </h2>
-          <p className="text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
-            {t("about.team.subtitle")}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {team.map((member, index) => (
-            <div
-              key={index}
-              className="group bg-white border border-[#D8E8E2] rounded-2xl p-6 text-center hover:border-[#0A7A4B] hover:shadow-[0_16px_48px_rgba(10,122,75,0.12)] transition-all duration-200 relative overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0A7A4B] to-[#F5A623] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
-              <div
-                className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ background: `${member.color}20` }}
-              >
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center text-lg font-extrabold text-white"
-                  style={{ background: member.color }}
-                >
-                  {member.initials}
-                </div>
-              </div>
-
-              <h4 className="text-sm font-extrabold text-gray-900 mb-1">
-                {member.name}
-              </h4>
-              <p className="text-[10px] font-bold text-[#0A7A4B] uppercase tracking-wide mb-3">
-                {member.title}
-              </p>
-              <p className="text-xs text-gray-500 leading-5 mb-4">
-                {member.bio}
-              </p>
-              <span className="inline-block text-[10px] font-bold text-[#065C37] bg-[#E8F7F0] px-3 py-1 rounded-full">
-                {member.tag}
-              </span>
-            </div>
-          ))}
         </div>
       </section>
 

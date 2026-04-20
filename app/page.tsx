@@ -143,6 +143,32 @@ export default function HomePage() {
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#043d25] to-transparent pointer-events-none" />
       </section>
 
+      {/* ── ANNOUNCEMENT TICKER ── */}
+      <div className="bg-[#F5A623] overflow-hidden py-2.5">
+        <div className="flex whitespace-nowrap animate-[ticker_30s_linear_infinite]">
+          {[
+            t("home.ticker.item1"),
+            t("home.ticker.item2"),
+            t("home.ticker.item3"),
+            t("home.ticker.item4"),
+            t("home.ticker.item5"),
+            t("home.ticker.item1"),
+            t("home.ticker.item2"),
+            t("home.ticker.item3"),
+            t("home.ticker.item4"),
+            t("home.ticker.item5"),
+          ].map((item, i) => (
+            <span
+              key={i}
+              className="inline-block text-[12px] font-bold text-[#032d1c] px-8"
+            >
+              {item}
+              <span className="mx-6 opacity-40">·</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* ── STATS BAR ── */}
       <div className="bg-[#043d25] border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-white/10">

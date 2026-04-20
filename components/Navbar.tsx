@@ -19,7 +19,7 @@ export default function Navbar() {
     { label: t("nav.security"), href: "/security" },
     { label: t("nav.help"), href: "/help" },
     { label: t("nav.contact"), href: "/contact" },
-    { label: t("nav.legal"), href: "/legal" },
+    { label: t("nav.news"), href: "/news" },
   ];
 
   useEffect(() => {
